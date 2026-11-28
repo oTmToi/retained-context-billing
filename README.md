@@ -20,7 +20,17 @@ python -m unittest discover -s "E1_成本仿真/code" -p "test_*.py"
 
 E2 and E4 live API runs require your own credentials and may incur provider charges. Use the environment variables documented in each experiment and keep credentials out of Git. E3 requires a compatible local model and serving setup. Provider prices embedded in the analysis are the study inputs.
 
-This repository contains code and selected documentation. Historical directory trees in the experiment notes also describe datasets and run outputs. For published artifacts, see the ancillary materials linked on the arXiv paper page. Follow the original licenses when obtaining external datasets. The repository license applies to the research code.
+## Reproduce the main context-utility analysis
+
+The [E2 analysis CSV](E2_上下文效用/02_results/main_cuad_code.csv) contains 3,032 scored analysis records from the main CUAD and BigCodeBench runs. It preserves the original row order and scores, with task IDs remapped to stable labels. It contains condition labels, block and distance measurements, and stored quality metrics. It excludes contract and prompt text, model answers, and raw API logs.
+
+```sh
+python "E2_上下文效用/03_code/analyze_final.py"
+```
+
+The `longdoc` test column gives the five RMSE values reported in Figure 1c. To rerun the confidence intervals, place `repl_second_model_qwen.csv` from the arXiv ancillary package in the same `02_results/` directory and run `E2_上下文效用/03_code/ci_report.py`. The figure script also uses the existing interval CSV and the benchmark and simulation CSVs from the [arXiv ancillary materials](https://arxiv.org/abs/2611.24071). Its Figure 1c panel uses the reported rounded RMSE values.
+
+Follow the original licenses when obtaining external datasets. The repository MIT license applies to the research code.
 
 ## Citation
 

@@ -4,5 +4,6 @@ __pycache__/
 .env
 .env.*
 results/
-02_results/
+**/02_results/*
+!E2_上下文效用/02_results/main_cuad_code.csv
 data/
